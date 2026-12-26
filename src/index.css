@@ -1,0 +1,109 @@
+@import '@fontsource-variable/league-spartan';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #000;
+    color: #f7f7f5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans font-medium;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #ffc929;
+    color: #000;
+  }
+  :focus-visible {
+    outline: 3px solid #ffc929;
+    outline-offset: 4px;
+  }
+  html[data-tone='sun'] :focus-visible {
+    outline-color: #000;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  html {
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .heavy {
+    @apply font-extrabold;
+    font-feature-settings: 'kern';
+  }
+
+  /* League Spartan-ın hərfləri sətir qutusunda yuxarıda durur: mətn blokun ortasına otursun */
+  .btn {
+    @apply heavy pointer-events-auto relative inline-flex select-none items-center justify-center gap-3 px-6 pb-[0.85rem] pt-4 text-lg leading-none tracking-tight;
+    transition: transform 0.35s cubic-bezier(0.2, 1.7, 0.35, 1), background-color 0.2s, color 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+  }
+  .btn:active {
+    transform: translateY(2px) scale(0.97);
+    transition-duration: 0.08s;
+  }
+  .btn-sun {
+    @apply bg-sun text-ink hover:bg-paper;
+  }
+  .btn-line {
+    @apply text-paper shadow-[inset_0_0_0_2px_rgba(247,247,245,.35)] hover:shadow-[inset_0_0_0_2px_#F7F7F5];
+  }
+
+  /* Video subtitrləri: söz-söz, azca ötüb qayıdaraq gəlir */
+  .word {
+    display: inline-block;
+    white-space: pre;
+    animation: word 0.46s cubic-bezier(0.2, 1.7, 0.35, 1) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  @keyframes word {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em) scale(0.72);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  .strike {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 46% / 0% 0.09em;
+    transition: background-size 0.28s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .strike[data-on='true'] {
+    background-size: 100% 0.09em;
+  }
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+dialog[open] {
+  animation: dialog 0.42s cubic-bezier(0.2, 1.5, 0.35, 1);
+}
+@keyframes dialog {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
